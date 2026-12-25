@@ -43,6 +43,10 @@ export type {
   MessageRowProps,
   ThreadSummaryProps,
 } from './components/MessageRow.tsx';
+export { MessageText } from './components/MessageText.tsx';
+export type { MessageTextProps } from './components/MessageText.tsx';
+export { parseMessage, plainMessage } from './components/messageMarkup.ts';
+export type { Block as MessageBlock, Inline as MessageInline } from './components/messageMarkup.ts';
 export { ConfirmDialog } from './components/ConfirmDialog.tsx';
 export type { ConfirmDialogProps } from './components/ConfirmDialog.tsx';
 export { Banner, EmptyState, ErrorMessage, Hint } from './components/Feedback.tsx';

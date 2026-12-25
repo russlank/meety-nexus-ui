@@ -26,6 +26,7 @@
   --*: initial;
 
   --font-sans: 'Manrope Variable', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
   --text-2xs: calc(10px * var(--mn-font-scale, 1));
   --text-xs: calc(11px * var(--mn-font-scale, 1));
   --text-caption: calc(11.5px * var(--mn-font-scale, 1));

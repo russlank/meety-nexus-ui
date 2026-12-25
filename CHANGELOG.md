@@ -6,6 +6,16 @@ of the API, also when the types stay the same.
 
 ## [Unreleased]
 
+### Added
+
+- `MessageText`: the text of a message with a small subset of Markdown, as chat programs read it: `*bold*`,
+  `**bold**`, `__bold__`, `_italic_`, `~strike~`, `` `code` ``, fenced code blocks, `>` quotes, bulleted and numbered
+  lists, `[text](address)` and bare web addresses. Markers count only at the edges of words; links accept `https`,
+  `http` and `mailto` only, open in a tab of their own and show their address on hover. Built as elements, never as
+  HTML: typed markup stays text. Headings, images and tables are not read.
+- `plainMessage` (the words without markers, for previews) and `parseMessage` (the parsed blocks).
+- Token `--mn-font-mono` for code.
+
 ## [0.8.0] - 2026-12-24
 
 ### Added

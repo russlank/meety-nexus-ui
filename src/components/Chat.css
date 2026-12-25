@@ -213,9 +213,54 @@
   text-underline-offset: 2px;
 }
 
-.mn-message-note {
+/* Formatting (MessageText): blocks one after the other, code in its own face, quotes indented. */
+.mn-format-block {
+  margin: 0;
+}
+
+.mn-format-block + .mn-format-block {
+  margin-top: 0.4em;
+}
+
+.mn-format-list {
+  padding-inline-start: 1.4em;
+  list-style: disc;
+}
+
+.mn-format-list-ordered {
+  list-style: decimal;
+}
+
+.mn-format-strong {
+  font-weight: 700;
+}
+
+.mn-format-code {
+  font-family: var(--mn-font-mono);
+  font-size: 0.9em;
+  padding: 0.1em 0.3em;
+  border: 1px solid var(--mn-border);
+  border-radius: var(--mn-radius-xs);
+  background: var(--mn-raised);
+}
+
+.mn-format-codeblock {
+  overflow-x: auto;
+  max-width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--mn-border);
+  border-radius: var(--mn-radius-sm);
+  background: var(--mn-raised);
+  font-family: var(--mn-font-mono);
+  font-size: 0.9em;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.mn-format-quote {
+  padding-inline-start: 10px;
+  border-inline-start: 3px solid var(--mn-border);
   color: var(--mn-muted);
-  font-size: calc(12px * var(--mn-font-scale, 1));
 }
 
 /* Small buttons at the top end, while the pointer or the focus is on the message. */
