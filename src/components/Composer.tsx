@@ -163,9 +163,12 @@ export function Composer({
   };
   const paste = (event: ClipboardEvent<HTMLTextAreaElement>) => {
     const pasted = filesOf(event.clipboardData.files);
-    if (onAttach && pasted.length > 0) {
-      event.preventDefault(); // Files, not their names as text.
-      attach(pasted);
+    if (pasted.length > 0) {
+      // Files, not their names as text; without onAttach they stay the browser's.
+      if (onAttach) {
+        event.preventDefault();
+        attach(pasted);
+      }
       return;
     }
     editingPaste(event, setText);

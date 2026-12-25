@@ -6,6 +6,8 @@ of the API, also when the types stay the same.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-25
+
 ### Added
 
 - `MessageText`: the text of a message with a subset of Markdown, in Markdown's meanings (CommonMark, and
