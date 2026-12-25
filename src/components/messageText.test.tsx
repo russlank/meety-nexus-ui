@@ -185,3 +185,32 @@ describe('plainMessage', () => {
     expect(plainMessage('Lunch at 12? snake_case 2*3')).toBe('Lunch at 12? snake_case 2*3');
   });
 });
+
+describe('MessageText mentions', () => {
+  const marked = (text: string, me?: string, channel = false) =>
+    [
+      ...render(<MessageText text={text} me={me} channel={channel} />).container.querySelectorAll(
+        '.mn-format-mention',
+      ),
+    ].map(
+      (node) =>
+        `${node.textContent}${node.classList.contains('mn-format-mention-mine') ? '!' : ''}`,
+    );
+
+  it('marks mentions, the own ones more, without the end of the sentence', () => {
+    expect(marked('Hi @Bob and @carol.', 'bob')).toEqual(['@Bob!', '@carol']);
+  });
+
+  it('leaves addresses, paths and code alone', () => {
+    expect(marked('bob@example.com /a/@bob `@bob`\n```\n@bob\n```', 'bob')).toEqual([]);
+  });
+
+  it('counts @channel and @here as own only in channels', () => {
+    expect(marked('@channel @here', 'bob')).toEqual(['@channel', '@here']);
+    expect(marked('@channel @here', 'bob', true)).toEqual(['@channel!', '@here!']);
+  });
+
+  it('keeps the own name when it ends with a dot', () => {
+    expect(marked('Ask @anna.', 'anna.')).toEqual(['@anna.!']);
+  });
+});

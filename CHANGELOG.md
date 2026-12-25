@@ -15,6 +15,8 @@ of the API, also when the types stay the same.
   their own and show their address on hover. Built as elements, never as HTML: typed markup stays text. Headings,
   images, tables and HTML are not read.
 - `plainMessage` (the words without markers, for previews) and `parseMessage` (the parsed blocks).
+- `MessageText` marks mentions (`@name` outside code), with `me` the own ones more, and with `channel` also
+  `@channel` and `@here`; classes `mn-format-mention` and `mn-format-mention-mine`. `splitMentions` for other places.
 - Token `--mn-font-mono` for code.
 - `Composer`: Ctrl or ⌘ with B (`**`), I (`_`), E (`` ` ``) and Shift+X (`~~`) wraps the selection in Markdown's
   marker, or unwraps it; a web address pasted over selected text makes it a link; Shift+Enter in a list item starts the next

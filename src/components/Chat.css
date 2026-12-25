@@ -244,6 +244,17 @@
   background: var(--mn-raised);
 }
 
+.mn-format-mention {
+  color: var(--mn-accent);
+  font-weight: 600;
+}
+
+.mn-format-mention-mine {
+  padding: 0 0.2em;
+  border-radius: var(--mn-radius-xs);
+  background: var(--mn-selected);
+}
+
 .mn-format-codeblock {
   overflow-x: auto;
   max-width: 100%;

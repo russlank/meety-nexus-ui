@@ -56,6 +56,8 @@ export type { FormatKind, TextEdit } from './components/textEditing.ts';
 export { MessageText } from './components/MessageText.tsx';
 export type { MessageTextProps } from './components/MessageText.tsx';
 export { parseMessage, plainMessage } from './components/messageMarkup.ts';
+export { splitMentions } from './components/messageMentions.ts';
+export type { MentionPart } from './components/messageMentions.ts';
 export type { Block as MessageBlock, Inline as MessageInline } from './components/messageMarkup.ts';
 export { ConfirmDialog } from './components/ConfirmDialog.tsx';
 export type { ConfirmDialogProps } from './components/ConfirmDialog.tsx';
