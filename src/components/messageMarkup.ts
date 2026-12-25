@@ -1,11 +1,12 @@
 /**
- * The formatting of messages: a small subset of Markdown, as chat programs read it. Parsing only;
- * nothing here builds HTML, and what is not understood stays text exactly as typed.
+ * The formatting of messages: a subset of Markdown, with Markdown's meanings (CommonMark, and
+ * strike-through as GitHub writes it). Parsing only; nothing here builds HTML, and what is not
+ * understood stays text exactly as typed.
  *
  * Blocks, each starting at the beginning of a line: fenced code (```), quotes (>), bulleted lists
  * (-, *, •) and numbered lists (1. or 1)). Everything else is paragraphs, separated by empty lines.
  *
- * Inline, within one line: `code`, *bold* or **bold** or __bold__, _italic_, ~strike~ or ~~strike~~,
+ * Inline, within one line: `code`, **bold** or __bold__, *italic* or _italic_, ~~strike~~ or ~strike~,
  * [text](address) and bare web addresses. A marker counts only at the edge of a word, so snake_case,
  * 2*3*4 and a lone * stay as they are. Links accept https, http and mailto only.
  */
@@ -160,7 +161,7 @@ const markers = ['**', '__', '~~', '*', '_', '~'] as const;
 const kindOf = {
   '**': 'strong',
   __: 'strong',
-  '*': 'strong',
+  '*': 'em',
   _: 'em',
   '~~': 'strike',
   '~': 'strike',

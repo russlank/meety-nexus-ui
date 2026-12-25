@@ -6,14 +6,14 @@ const html = (text: string) => render(<MessageText text={text} />).container.inn
 
 describe('MessageText inline', () => {
   it.each([
-    ['*bold*', '<strong class="mn-format-strong">bold</strong>'],
+    ['*italic*', '<em>italic</em>'],
     ['**bold**', '<strong class="mn-format-strong">bold</strong>'],
     ['__bold__', '<strong class="mn-format-strong">bold</strong>'],
     ['_italic_', '<em>italic</em>'],
     ['~gone~', '<s>gone</s>'],
     ['~~gone~~', '<s>gone</s>'],
     ['`a * b`', '<code class="mn-format-code">a * b</code>'],
-    ['*bold _and italic_*', '<strong class="mn-format-strong">bold <em>and italic</em></strong>'],
+    ['**bold _and italic_**', '<strong class="mn-format-strong">bold <em>and italic</em></strong>'],
   ])('formats %s', (text, inner) => {
     expect(html(text)).toBe(`<p class="mn-format-block"><span>${inner}</span></p>`);
   });
@@ -42,7 +42,7 @@ describe('MessageText inline', () => {
           [
             { kind: 'code', text: '*x*' },
             { kind: 'text', text: ' and ' },
-            { kind: 'strong', children: [{ kind: 'text', text: 'y' }] },
+            { kind: 'em', children: [{ kind: 'text', text: 'y' }] },
           ],
         ],
       },
@@ -72,7 +72,7 @@ describe('MessageText inline', () => {
 
   it('links [text](address) and shows the address on hover', () => {
     render(
-      <MessageText text="Read [the *guide*](https://example.com/guide) or [mail us](mailto:team@example.com)" />,
+      <MessageText text="Read [the **guide**](https://example.com/guide) or [mail us](mailto:team@example.com)" />,
     );
     const guide = screen.getByRole('link', { name: 'the guide' });
     expect(guide).toHaveAttribute('href', 'https://example.com/guide');
@@ -176,7 +176,7 @@ describe('plainMessage', () => {
   it('removes the markers and keeps the words', () => {
     expect(
       plainMessage(
-        '*Hi* _there_, see [the guide](https://example.com)\n- one\n2. two\n> quote\n```\ncode\n```',
+        '**Hi** _there_, see [the guide](https://example.com)\n- one\n2. two\n> quote\n```\ncode\n```',
       ),
     ).toBe('Hi there, see the guide\n• one\n2. two\nquote\ncode');
   });

@@ -19,14 +19,14 @@ function selected(marked: string): [string, number, number] {
 
 describe('toggleFormat', () => {
   it.each([
-    ['say [hello] now', 'bold', 'say *[hello]* now'],
+    ['say [hello] now', 'bold', 'say **[hello]** now'],
     ['say [hello] now', 'italic', 'say _[hello]_ now'],
-    ['say [hello] now', 'strike', 'say ~[hello]~ now'],
+    ['say [hello] now', 'strike', 'say ~~[hello]~~ now'],
     ['say [hello] now', 'code', 'say `[hello]` now'],
-    ['say [hello ]now', 'bold', 'say *[hello]* now'],
-    ['say []now', 'bold', 'say *[]*now'],
-    ['say [*hello*] now', 'bold', 'say [hello] now'],
-    ['say *[hello]* now', 'bold', 'say [hello] now'],
+    ['say [hello ]now', 'bold', 'say **[hello]** now'],
+    ['say []now', 'bold', 'say **[]**now'],
+    ['say [**hello**] now', 'bold', 'say [hello] now'],
+    ['say **[hello]** now', 'bold', 'say [hello] now'],
   ] as const)('%s with %s gives %s', (marked, kind, expected) => {
     const [text, start, end] = selected(marked);
     expect(apply(text, toggleFormat(text, start, end, kind))).toBe(expected);
@@ -108,7 +108,7 @@ describe('Composer editing', () => {
     await userEvent.type(field, 'say hello');
     field.setSelectionRange(4, 9);
     await userEvent.keyboard('{Control>}b{/Control}');
-    expect(field).toHaveValue('say *hello*');
+    expect(field).toHaveValue('say **hello**');
   });
 
   it('continues a list on Shift+Enter and sends on Enter', async () => {

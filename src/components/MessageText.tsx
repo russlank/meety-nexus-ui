@@ -7,8 +7,8 @@ export interface MessageTextProps {
 }
 
 /**
- * The text of a message with its formatting: bold, italic, strike-through, code, code blocks,
- * quotes, lists and links (see `parseMessage`). Built as elements, never as HTML, so nothing typed
+ * The text of a message with its Markdown formatting: bold, italic, strike-through, code, code
+ * blocks, quotes, lists and links (see `parseMessage`). Built as elements, never as HTML, so nothing typed
  * can become markup. Links open in a tab of their own, which learns nothing about this page, and
  * show their address on hover.
  */

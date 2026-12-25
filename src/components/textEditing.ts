@@ -15,8 +15,8 @@ export interface TextEdit {
   selection: readonly [number, number];
 }
 
-/** The markers of the shortcuts, as `MessageText` reads them. */
-export const formatMarkers = { bold: '*', italic: '_', strike: '~', code: '`' } as const;
+/** The markers of the shortcuts: Markdown's, as `MessageText` reads them. */
+export const formatMarkers = { bold: '**', italic: '_', strike: '~~', code: '`' } as const;
 export type FormatKind = keyof typeof formatMarkers;
 
 /**

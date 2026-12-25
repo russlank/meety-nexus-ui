@@ -8,15 +8,16 @@ of the API, also when the types stay the same.
 
 ### Added
 
-- `MessageText`: the text of a message with a small subset of Markdown, as chat programs read it: `*bold*`,
-  `**bold**`, `__bold__`, `_italic_`, `~strike~`, `` `code` ``, fenced code blocks, `>` quotes, bulleted and numbered
-  lists, `[text](address)` and bare web addresses. Markers count only at the edges of words; links accept `https`,
-  `http` and `mailto` only, open in a tab of their own and show their address on hover. Built as elements, never as
-  HTML: typed markup stays text. Headings, images and tables are not read.
+- `MessageText`: the text of a message with a subset of Markdown, in Markdown's meanings (CommonMark, and
+  strike-through as GitHub writes it): `**bold**` or `__bold__`, `*italic*` or `_italic_`, `~~strike~~` (also
+  `~strike~`), `` `code` ``, fenced code blocks, `>` quotes, bulleted and numbered lists, `[text](address)` and bare web
+  addresses. Markers count only at the edges of words; links accept `https`, `http` and `mailto` only, open in a tab of
+  their own and show their address on hover. Built as elements, never as HTML: typed markup stays text. Headings,
+  images, tables and HTML are not read.
 - `plainMessage` (the words without markers, for previews) and `parseMessage` (the parsed blocks).
 - Token `--mn-font-mono` for code.
-- `Composer`: Ctrl or ⌘ with B, I, E (code) and Shift+X (strike-through) wraps the selection in the marker, or
-  unwraps it; a web address pasted over selected text makes it a link; Shift+Enter in a list item starts the next
+- `Composer`: Ctrl or ⌘ with B (`**`), I (`_`), E (`` ` ``) and Shift+X (`~~`) wraps the selection in Markdown's
+  marker, or unwraps it; a web address pasted over selected text makes it a link; Shift+Enter in a list item starts the next
   item, and in an empty item ends the list. The browser's undo keeps working.
 - `Composer`: `initialText` and `onTextChange`, with `resetKey`, keep a draft for each conversation.
 - `editingKeyDown`, `editingPaste` and the rules behind them (`toggleFormat`, `linkSelection`, `continueList`,
