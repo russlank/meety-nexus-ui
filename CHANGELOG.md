@@ -15,6 +15,12 @@ of the API, also when the types stay the same.
   HTML: typed markup stays text. Headings, images and tables are not read.
 - `plainMessage` (the words without markers, for previews) and `parseMessage` (the parsed blocks).
 - Token `--mn-font-mono` for code.
+- `Composer`: Ctrl or ⌘ with B, I, E (code) and Shift+X (strike-through) wraps the selection in the marker, or
+  unwraps it; a web address pasted over selected text makes it a link; Shift+Enter in a list item starts the next
+  item, and in an empty item ends the list. The browser's undo keeps working.
+- `Composer`: `initialText` and `onTextChange`, with `resetKey`, keep a draft for each conversation.
+- `editingKeyDown`, `editingPaste` and the rules behind them (`toggleFormat`, `linkSelection`, `continueList`,
+  `shortcutFormat`, `applyEdit`) for an application's own fields.
 
 ## [0.8.0] - 2026-12-24
 

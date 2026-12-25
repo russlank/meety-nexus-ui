@@ -12,6 +12,7 @@ import {
 import { cx } from '../classes.ts';
 import { AttachButtons } from './AttachButtons.tsx';
 import { IconButton } from './IconButton.tsx';
+import { editingKeyDown, editingPaste } from './textEditing.ts';
 
 export interface ComposerProps {
   /** The accessible name of the field. */
@@ -28,8 +29,15 @@ export interface ComposerProps {
   sendLabel?: string;
   sendIcon?: ReactNode;
   disabled?: boolean;
-  /** Changing it empties the field, for example for another conversation. */
+  /**
+   * Changing it starts the field again with `initialText`, for example for another conversation.
+   * Pass it whenever one composer serves several conversations, or text goes to the wrong one.
+   */
   resetKey?: string;
+  /** The text at the start and after `resetKey` changes, such as a draft kept for the conversation. */
+  initialText?: string;
+  /** Every change of the text, also emptying after sending: for keeping a draft. */
+  onTextChange?: (text: string) => void;
   /**
    * Files chosen with the button, dropped on the composer or pasted into it. Without it there is no
    * button, and dropped or pasted files are left to the browser.
@@ -67,8 +75,10 @@ const sendArrow = (
 const filesOf = (list: FileList | null | undefined) => [...(list ?? [])];
 
 /**
- * A field to write a message: Enter sends, Shift+Enter starts a new line, and it grows with the
- * text. With `onAttach`, files come in through a button, by dropping or by pasting.
+ * A field to write a message: Enter sends, Shift+Enter starts a new line (the next item in a list),
+ * and it grows with the text. Ctrl or ⌘ with B, I, E or Shift+X formats the selection, and a web
+ * address pasted over selected text links it (see `editingKeyDown`). With `onAttach`, files come in
+ * through a button, by dropping or by pasting.
  */
 export function Composer({
   label,
@@ -80,6 +90,8 @@ export function Composer({
   sendIcon = sendArrow,
   disabled = false,
   resetKey,
+  initialText = '',
+  onTextChange,
   onAttach,
   attachLabel = 'Attach files',
   mediaLabel,
@@ -88,14 +100,18 @@ export function Composer({
   attached = false,
   waiting = false,
 }: ComposerProps) {
-  const [text, setText] = useState('');
+  const [text, setTextState] = useState(initialText);
   const [key, setKey] = useState(resetKey);
   const [dropping, setDropping] = useState(false);
   const field = useRef<HTMLTextAreaElement>(null);
   if (key !== resetKey) {
     setKey(resetKey);
-    setText('');
+    setTextState(initialText);
   }
+  const setText = (next: string) => {
+    setTextState(next);
+    onTextChange?.(next);
+  };
 
   // Before the browser paints, so that the field does not jump.
   useLayoutEffect(() => {
@@ -119,6 +135,7 @@ export function Composer({
     if (event.target.value.trim()) onTyping?.();
   };
   const keyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (editingKeyDown(event, setText)) return;
     if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
       send(event);
     }
@@ -149,7 +166,9 @@ export function Composer({
     if (onAttach && pasted.length > 0) {
       event.preventDefault(); // Files, not their names as text.
       attach(pasted);
+      return;
     }
+    editingPaste(event, setText);
   };
 
   return (

@@ -43,6 +43,16 @@ export type {
   MessageRowProps,
   ThreadSummaryProps,
 } from './components/MessageRow.tsx';
+export {
+  applyEdit,
+  continueList,
+  editingKeyDown,
+  editingPaste,
+  linkSelection,
+  shortcutFormat,
+  toggleFormat,
+} from './components/textEditing.ts';
+export type { FormatKind, TextEdit } from './components/textEditing.ts';
 export { MessageText } from './components/MessageText.tsx';
 export type { MessageTextProps } from './components/MessageText.tsx';
 export { parseMessage, plainMessage } from './components/messageMarkup.ts';
