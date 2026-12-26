@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { MessageText, parseMessage, plainMessage } from '../index.ts';
+import { parseInline } from './messageMarkup.ts';
 
 /** The HTML that a text becomes, to compare whole results. */
 const html = (text: string) => render(<MessageText text={text} />).container.innerHTML;
@@ -151,6 +152,51 @@ describe('MessageText blocks', () => {
   it('reads ```code``` on one line, and text after the opening fence as code', () => {
     expect(parseMessage('```x = 1```')).toEqual([{ kind: 'code', text: 'x = 1' }]);
     expect(parseMessage('```ls -la\npwd```')).toEqual([{ kind: 'code', text: 'ls -la\npwd' }]);
+  });
+
+  it('reads longer fences, tildes and a language as Markdown does', () => {
+    const code = { kind: 'code', text: 'Code line 1\nCode line 2' };
+    expect(parseMessage('````cs\nCode line 1\nCode line 2\n````')).toEqual([
+      { ...code, language: 'cs' },
+    ]);
+    expect(parseMessage('````\nCode line 1\nCode line 2\n````')).toEqual([code]);
+    expect(parseMessage('~~~\nCode line 1\nCode line 2\n~~~')).toEqual([code]);
+    // A shorter fence inside is code; only one at least as long closes.
+    expect(parseMessage('````\n```\nx\n```\n````')).toEqual([
+      { kind: 'code', text: '```\nx\n```' },
+    ]);
+    expect(parseMessage('```ts\nconst a = 1;\n```')).toEqual([
+      { kind: 'code', text: 'const a = 1;', language: 'ts' },
+    ]);
+  });
+
+  it('reads inline code of several backticks, also over lines of a paragraph', () => {
+    expect(parseInline('``a `b` c``')).toEqual([{ kind: 'code', text: 'a `b` c' }]);
+    expect(parseInline('`` `x` ``')).toEqual([{ kind: 'code', text: '`x`' }]);
+    expect(parseMessage('``\nLine 1\nLine 2\n``')).toEqual([
+      { kind: 'paragraph', lines: [[{ kind: 'code', text: 'Line 1 Line 2' }]] },
+    ]);
+    expect(parseMessage('a `x\ny` b\n*c*')).toEqual([
+      {
+        kind: 'paragraph',
+        lines: [
+          [
+            { kind: 'text', text: 'a ' },
+            { kind: 'code', text: 'x y' },
+            { kind: 'text', text: ' b' },
+          ],
+          [{ kind: 'em', children: [{ kind: 'text', text: 'c' }] }],
+        ],
+      },
+    ]);
+    // Bold never runs over a line break.
+    expect(parseMessage('**a\nb**')).toEqual([
+      {
+        kind: 'paragraph',
+        lines: [[{ kind: 'text', text: '**a' }], [{ kind: 'text', text: 'b**' }]],
+      },
+    ]);
+    expect(parseInline('`` alone')).toEqual([{ kind: 'text', text: '`` alone' }]);
   });
 
   it('leaves a fence that is never closed as text', () => {
