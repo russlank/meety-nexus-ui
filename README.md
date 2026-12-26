@@ -26,7 +26,7 @@ The web client of [Meety Nexus](https://github.com/russlank/meety-nexus) and
 The package is distributed as an npm tarball attached to a GitHub release (no registry):
 
 ```sh
-npm install --save-exact https://github.com/russlank/meety-nexus-ui/releases/download/v0.9.0/meety-labs-ui-0.9.0.tgz
+npm install --save-exact https://github.com/russlank/meety-nexus-ui/releases/download/v0.9.1/meety-labs-ui-0.9.1.tgz
 ```
 
 ```tsx

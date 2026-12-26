@@ -6,11 +6,13 @@ of the API, also when the types stay the same.
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-26
+
 ### Fixed
 
 - `MessageText`, `parseMessage`, `plainMessage`: code fences as Markdown reads them. Four or more backticks
   (or `~~~`) open a block that only a fence at least as long closes, and one word after the opening fence is
-  the language (```` ```cs ````), no longer part of the code. Inline code of several backticks
+  the language (` ```cs `), no longer part of the code. Inline code of several backticks
   (``` ``a `b` c`` ```) and inline code that continues on the next lines of a paragraph show as code.
 
 ### Added
