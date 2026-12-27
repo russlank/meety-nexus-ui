@@ -141,6 +141,32 @@ scripts/consumer-check.sh        # the packed tarball in an unrelated applicatio
 The browser checks run in the Playwright container image of the pinned version (Docker needed).
 `ci/gates.sh` runs all of it, as the pipelines do (`ci/gates.sh unit` needs Node only).
 
+### Playground
+
+A page with every component and synthetic data, for trying them out while you work on them.
+
+```sh
+npm ci            # once
+npm run dev       # http://127.0.0.1:5190
+```
+
+- It imports the components from `src/`, not from `dist/`: a change shows at once, without a build.
+- The **Theme** list at the top switches between the themes; **system** follows the operating system.
+- Port 5190 is fixed; if another program holds it, Vite stops instead of taking another port. Under
+  WSL 2, a browser in Windows opens the same address.
+- `playground/host.css` gives the page rules of its own, as an application has them, to show that
+  the components keep their look beside them (see [Living beside the application's styles](#living-beside-the-applications-styles)).
+
+| File                        | What it holds                                         |
+| --------------------------- | ----------------------------------------------------- |
+| `playground/main.tsx`       | The page: every component with example data and state |
+| `playground/host.css`       | The host's own rules                                  |
+| `playground/playground.css` | The library's styles and the page's own classes       |
+| `playground/vite.config.ts` | Address, port and build of the page                   |
+
+A new component belongs on the page. `scripts/browser-check.sh` builds the page and checks it in
+Chromium under a strict CSP, finding elements by their `data-testid`; keep those when you change it.
+
 ## Pipelines and releases
 
 - Woodpecker (`.woodpecker/ci.yaml`) and GitHub Actions (`.github/workflows/ci.yml`) run the gates
